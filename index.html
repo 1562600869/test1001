@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五十音练习</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>五十音练习</h1>
+
+    <div class="controls">
+      <div class="kana-type">
+        <label>
+          <input type="radio" name="kanaType" value="hiragana" checked>
+          平假名
+        </label>
+        <label>
+          <input type="radio" name="kanaType" value="katakana">
+          片假名
+        </label>
+        <label>
+          <input type="radio" name="kanaType" value="mixed">
+          混合
+        </label>
+      </div>
+
+      <div class="row-selector">
+        <label for="rowSelect">选择练习行：</label>
+        <select id="rowSelect">
+          <option value="all">全部 (10行)</option>
+        </select>
+      </div>
+
+      <button id="startBtn">开始练习</button>
+      <button id="stopBtn" disabled>结束练习</button>
+      <button id="resetBtn">重置数据</button>
+    </div>
+
+    <div class="practice-area" id="practiceArea" style="display: none;">
+      <div class="kana-display" id="kanaDisplay">あ</div>
+      <input type="text" id="inputField" placeholder="输入罗马字..." autocomplete="off">
+      <div class="feedback" id="feedback"></div>
+      <div class="progress">
+        进度: <span id="currentCount">0</span> / <span id="totalCount">0</span>
+      </div>
+    </div>
+
+    <div class="result-area" id="resultArea" style="display: none;">
+      <h2>练习结果</h2>
+      <div class="total-accuracy">
+        总正确率: <span id="totalAccuracy">0%</span>
+      </div>
+      <div class="weakest">
+        <h3>最弱的 5 个假名</h3>
+        <ul id="weakestList"></ul>
+      </div>
+    </div>
+
+    <div class="chart-area">
+      <h2>五十音图表</h2>
+      <canvas id="kanaChart" width="800" height="400"></canvas>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-color" style="background: #ff4444;"></span> 低正确率</span>
+        <span class="legend-item"><span class="legend-color" style="background: #ffff44;"></span> 中正确率</span>
+        <span class="legend-item"><span class="legend-color" style="background: #44ff44;"></span> 高正确率</span>
+        <span class="legend-item"><span class="legend-color" style="background: #cccccc;"></span> 未练习</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
